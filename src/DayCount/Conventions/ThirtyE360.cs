@@ -8,8 +8,10 @@ namespace DayCount.Conventions;
 /// </summary>
 public sealed class ThirtyE360 : Thirty360ConventionBase
 {
+    /// <inheritdoc/>
     public override string Name => "30E/360";
 
+    /// <inheritdoc/>
     protected override (int D1, int D2) Adjust(DateOnly start, DateOnly end)
     {
         var d1 = start.Day == Constants.Day31 ? Constants.LastDayOf30360Month : start.Day;

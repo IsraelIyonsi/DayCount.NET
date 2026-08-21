@@ -10,10 +10,10 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <PackageId>DayCount.Net</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Israel Iyonsi</Authors>
-    <Description>Correct, zero-dependency ISDA day-count conventions (ACT/360, ACT/365F, ACT/ACT ISDA and ICMA, 30/360, 30E/360, 30E/360 ISDA) with year fractions in decimal and worked-example test vectors.</Description>
-    <PackageTags>daycount;day-count-convention;isda;act360;act365;30360;30e360;finance;fixed-income;accrual;yearfrac;fintech</PackageTags>
+    <Description>Correct, zero-dependency ISDA day-count conventions (ACT/360, ACT/365F, ACT/ACT ISDA, ICMA and AFB, 30/360 Bond Basis, 30U/360 SIA, 30E/360, 30E/360 ISDA) with year fractions in decimal and worked-example test vectors.</Description>
+    <PackageTags>daycount;day-count-convention;isda;afb;act360;act365;30360;30u360;30e360;finance;fixed-income;accrual;yearfrac;fintech</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/IsraelIyonsi/DayCount.NET</RepositoryUrl>

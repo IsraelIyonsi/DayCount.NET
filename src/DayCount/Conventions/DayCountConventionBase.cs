@@ -7,8 +7,10 @@ namespace DayCount.Conventions;
 /// </summary>
 public abstract class DayCountConventionBase : IDayCountConvention
 {
+    /// <inheritdoc/>
     public abstract string Name { get; }
 
+    /// <inheritdoc/>
     public int DayCount(DateOnly start, DateOnly end)
     {
         if (start == end)
@@ -21,6 +23,7 @@ public abstract class DayCountConventionBase : IDayCountConvention
             : -DayCountOrdered(end, start);
     }
 
+    /// <inheritdoc/>
     public decimal YearFraction(DateOnly start, DateOnly end, CouponPeriod? period = null)
     {
         if (start == end)

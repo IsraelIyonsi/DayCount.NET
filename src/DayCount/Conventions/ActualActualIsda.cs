@@ -9,10 +9,13 @@ namespace DayCount.Conventions;
 /// </summary>
 public sealed class ActualActualIsda : DayCountConventionBase
 {
+    /// <inheritdoc/>
     public override string Name => "ACT/ACT ISDA";
 
+    /// <inheritdoc/>
     protected override int DayCountOrdered(DateOnly start, DateOnly end) => DateMath.ActualDays(start, end);
 
+    /// <inheritdoc/>
     protected override decimal YearFractionOrdered(DateOnly start, DateOnly end, CouponPeriod? period)
     {
         if (start.Year == end.Year)

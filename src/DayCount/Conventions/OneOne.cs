@@ -8,9 +8,12 @@ namespace DayCount.Conventions;
 /// </summary>
 public sealed class OneOne : DayCountConventionBase
 {
+    /// <inheritdoc/>
     public override string Name => "1/1";
 
+    /// <inheritdoc/>
     protected override int DayCountOrdered(DateOnly start, DateOnly end) => DateMath.ActualDays(start, end);
 
+    /// <inheritdoc/>
     protected override decimal YearFractionOrdered(DateOnly start, DateOnly end, CouponPeriod? period) => 1m;
 }

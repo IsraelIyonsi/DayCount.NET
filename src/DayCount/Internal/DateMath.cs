@@ -10,6 +10,9 @@ internal static class DateMath
 
     public static bool IsLastDayOfMonth(DateOnly date) => date.Day == DaysInMonth(date.Year, date.Month);
 
+    public static bool IsLastDayOfFebruary(DateOnly date) =>
+        date.Month == Constants.February && IsLastDayOfMonth(date);
+
     /// Signed actual calendar days from start to end.
     public static int ActualDays(DateOnly start, DateOnly end) => end.DayNumber - start.DayNumber;
 

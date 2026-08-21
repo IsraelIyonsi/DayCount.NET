@@ -13,8 +13,10 @@ namespace DayCount.Conventions;
 /// </summary>
 public sealed class ThirtyE360Isda : Thirty360ConventionBase
 {
+    /// <inheritdoc/>
     public override string Name => "30E/360 ISDA";
 
+    /// <inheritdoc/>
     protected override (int D1, int D2) Adjust(DateOnly start, DateOnly end)
     {
         var d1 = DateMath.IsLastDayOfMonth(start) ? Constants.LastDayOf30360Month : start.Day;

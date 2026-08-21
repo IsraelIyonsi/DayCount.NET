@@ -50,7 +50,11 @@ Most in-house code only knows one of these. The differences are in the D1/D2 end
 
 ## Conventions
 
-`ACT/360`, `ACT/365F`, `ACT/ACT ISDA`, `ACT/ACT ICMA`, `NL/365`, `30/360` (Bond Basis), `30E/360` (Eurobond), `30E/360 ISDA` (German), `1/1`. Each is a small class behind one `IDayCountConvention` interface; `DayCounts.All` enumerates them.
+`ACT/360`, `ACT/365F`, `ACT/ACT ISDA`, `ACT/ACT ICMA`, `ACT/ACT AFB`, `NL/365`, `30/360` (Bond Basis), `30U/360` (SIA), `30E/360` (Eurobond), `30E/360 ISDA` (German), `1/1`. Each is a small class behind one `IDayCountConvention` interface; `DayCounts.All` enumerates them.
+
+`ACT/ACT AFB` (the French "Actual/Actual AFB") counts whole years back from the end date, then values the remaining stub over 366 if it spans a 29 February, else 365.
+
+`30U/360` (also written `360/360`, `30/360 SIA`) is the US variant that adds the February end-of-month rule on top of Bond Basis, and is a distinct convention from `30/360`. If both dates are the last day of February it sets `D2 = 30`; if the start is the last day of February it sets `D1 = 30`; then the normal 30/360 US rules apply. This is exactly where it diverges from `30/360` Bond Basis: 29 Feb 2008 to 28 Feb 2009 is `360` under `30U/360` but `359` under Bond Basis.
 
 ## Correctness
 
@@ -63,7 +67,8 @@ Every claim here is backed by the test suite, which you can run in five minutes:
 ## Notes and limitations
 
 - `decimal` output, `DateOnly` input only. Reversed dates return negative results by design.
-- `30/360 Bond Basis` here is the ISDA 4.16(f) convention with no February end-of-month special case (that SIA/30U variant is a later addition).
+- `30/360 Bond Basis` here is the ISDA 4.16(f) convention with no February end-of-month special case; the `30U/360` (SIA) convention is that separate February end-of-month variant.
+- `ACT/ACT AFB` uses the plain "count whole years back from the end" rule with calendar year subtraction (which clamps 29 Feb to 28 Feb in a non-leap target year). It does not apply the optional 28-Feb-to-29-Feb re-adjustment that some libraries (for example QuantLib) use, under which a span such as 28 Feb 2004 to 28 Feb 2008 would land on a one-day leap stub and give `4 + 1/365` rather than exactly `4`.
 - `30E/360 ISDA` models the common non-terminal accrual case; the maturity-date-in-February exception is not yet modelled.
 - Calendar-only. Holidays and business days are the job of a separate library.
 

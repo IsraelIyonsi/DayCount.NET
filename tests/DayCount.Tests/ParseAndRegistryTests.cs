@@ -21,6 +21,8 @@ public class ParseAndRegistryTests
     [InlineData("Eurobond", "30E/360")]
     [InlineData("Bond Basis", "30/360")]
     [InlineData("ISMA", "ACT/ACT ICMA")]
+    [InlineData("AFB", "ACT/ACT AFB")]
+    [InlineData("Actual/Actual AFB", "ACT/ACT AFB")]
     public void Parse_resolves_specific_aliases(string input, string expectedName)
     {
         Assert.Equal(expectedName, DayCounts.Parse(input).Name);
@@ -42,14 +44,17 @@ public class ParseAndRegistryTests
         Assert.Null(fromBlank);
     }
 
-    [Fact]
-    public void The_sia_february_variant_aliases_are_not_registered()
+    [Theory]
+    [InlineData("30U/360")]
+    [InlineData("360/360")]
+    [InlineData("30/360 SIA")]
+    [InlineData("30/360 US EOM")]
+    public void The_sia_february_variant_aliases_resolve_to_the_sia_convention(string alias)
     {
-        // 30U/360 and 360/360 imply the SIA February end-of-month rule, which this library
-        // does not implement; they must not silently resolve to plain Bond Basis.
-        Assert.False(DayCounts.TryParse("30U/360", out _));
-        Assert.False(DayCounts.TryParse("360/360", out _));
-        Assert.Throws<ArgumentException>(() => DayCounts.Parse("30U/360"));
+        // 30U/360 and 360/360 imply the SIA February end-of-month rule; they must resolve to the
+        // distinct SIA convention, NOT to plain Bond Basis.
+        Assert.Same(DayCounts.Thirty360Sia, DayCounts.Parse(alias));
+        Assert.NotSame(DayCounts.Thirty360, DayCounts.Parse(alias));
     }
 
     [Fact]
@@ -61,7 +66,7 @@ public class ParseAndRegistryTests
     [Fact]
     public void All_contains_every_convention_with_unique_names()
     {
-        Assert.Equal(9, DayCounts.All.Count);
+        Assert.Equal(11, DayCounts.All.Count);
         var names = DayCounts.All.Select(c => c.Name).ToList();
         Assert.Equal(names.Count, names.Distinct().Count());
     }
